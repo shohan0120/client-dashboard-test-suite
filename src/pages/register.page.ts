@@ -46,7 +46,9 @@ export class RegisterPage extends BasePage {
     this.confirmPasswordInput = page.locator('input[placeholder="Confirm Passsword"]');
     this.termsCheckbox = page.getByRole('checkbox');
     this.registerButton = page.getByRole('button', { name: 'Register' });
-    this.loginHereText = page.getByText('Login here');
+    // The whole "Already have an account? Login here" paragraph is the click
+    // target (a bigger, more reliably actionable hit area than the bare text).
+    this.loginHereText = page.locator('p').filter({ hasText: 'Login here' }).first();
     this.passwordMismatchError = page.getByText(/must match with each other/i);
 
     this.successHeading = page.getByRole('heading', { name: 'Account Created Successfully' });

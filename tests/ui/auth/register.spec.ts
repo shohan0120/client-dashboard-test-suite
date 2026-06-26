@@ -61,6 +61,7 @@ test.describe('Register @ui @auth', () => {
   });
 
   test('CD-REG-06 links back to the login page', async ({ registerPage, page }) => {
+    await registerPage.loginHereText.scrollIntoViewIfNeeded();
     await registerPage.loginHereText.click();
     await expect(page).toHaveURL(/#\/auth\/login/);
   });
